@@ -336,6 +336,7 @@ const Sync = (() => {
     setState('syncing');
     try {
       const S = window.getState();
+      let firstApplied = 0;   // 처음 받아온 건수 — 이걸 안 세면 첫 연결 뒤 화면이 「비어 있어요」로 남는다
 
       /* 처음 연결하는 기기는 밀어올리기 전에 먼저 받아온다.
          이걸 건너뛰면 이 기기의 "기본값"이 로컬 변경으로 오인돼 시트를 덮어쓴다:
@@ -345,7 +346,7 @@ const Sync = (() => {
       if (!cfg.lastOkAt && !opts.pushFirst) {
         const first = await call(cfg.url, { changes: {}, clientTime: nowIso() });
         applying = true;
-        applySnapshot(S, first);
+        firstApplied = applySnapshot(S, first) || 0;
         pruneTombs(first);
         setShadow(first);
         window.commitState({ silent: true });
@@ -358,7 +359,7 @@ const Sync = (() => {
       const snap = await call(cfg.url, { changes, clientTime: nowIso() });
 
       applying = true;
-      const applied = applySnapshot(S, snap);
+      const applied = (applySnapshot(S, snap) || 0) + firstApplied;
       pruneTombs(snap);
       setShadow(snap);
       window.commitState({ silent: true });
