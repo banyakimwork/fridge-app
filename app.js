@@ -222,7 +222,7 @@ function badgeHTML(it) {
   const st = badgeState(it);
   return `<button class="badge ${st.cls}" data-item="${it.id}"
     style="${catStyle(cat)}">
-    ${esc(it.name)}${st.tag ? `<span class="tag">${st.tag}</span>` : ''}${it.memo ? `<span class="memo">${esc(it.memo)}</span>` : ''}
+    <span class="nm">${esc(it.name)}</span>${st.tag ? `<span class="tag">${st.tag}</span>` : ''}${it.memo ? `<span class="memo">${esc(it.memo)}</span>` : ''}
   </button>`;
 }
 
@@ -238,7 +238,10 @@ function switchUnit(u) {
   currentUnit = u;
   S.settings.lastUnit = u; save();
   renderHome();
-  $('#unit-scroll').scrollTop = 0;
+  const box = $('#unit-scroll');
+  box.scrollTop = 0;
+  box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  setTimeout(() => box.classList.remove('swap'), 300);
 }
 
 /* 좌우 스와이프로 탭 전환 */
@@ -553,7 +556,7 @@ $('#ed-save').addEventListener('click', () => {
     toast(`${name} 넣음`);
     // 저장하면 창을 닫고, 넣은 칸이 있는 탭(냉장고·냉동고·팬트리)으로 간다 (2026-12-20 반야)
     closeEditor();
-    showItemAtHome(added);
+    showItemAtHome(added, true);
     return;                            // 저장·다시 그리기는 showItemAtHome이 한다
   }
   save();
@@ -569,7 +572,7 @@ $('#ed-delete').addEventListener('click', () => {
 
 /* 재료가 든 탭으로 가서 그 배지를 화면 가운데에 두고 잠깐 테두리를 둘러준다.
    재료를 새로 넣은 뒤와 검색의 「보기」가 같이 쓴다. */
-function showItemAtHome(it) {
+function showItemAtHome(it, isNew) {
   const c = compById(it.compartmentId);
   filtering = false;                   // 「급한 것만」이 켜져 있으면 방금 넣은 것이 안 보인다
   currentUnit = c.unit;
@@ -581,6 +584,7 @@ function showItemAtHome(it) {
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     el.classList.add('hit');
     setTimeout(() => el.classList.remove('hit'), 2200);
+    if (isNew) { el.classList.add('landed'); setTimeout(() => el.classList.remove('landed'), 650); }
   });
 }
 
@@ -613,7 +617,7 @@ function renderSearch() {
     const cat = catById(it.categoryId);
     return `<div class="row">
       <span class="badge ${st.cls}" data-item="${it.id}" style="${catStyle(cat)}">
-        ${esc(it.name)}${st.tag ? `<span class="tag">${st.tag}</span>` : ''}
+        <span class="nm">${esc(it.name)}</span>${st.tag ? `<span class="tag">${st.tag}</span>` : ''}
       </span>
       <div class="grow"><div class="where">${c ? unitTitle(c.unit) + ' · ' + esc(compLabel(c)) : ''}</div></div>
       <button class="text-btn" data-goto="${it.id}">보기 ›</button>

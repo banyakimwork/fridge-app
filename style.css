@@ -74,12 +74,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
   overscroll-behavior-y: none;
 }
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
-h1 { font-size: 24px; font-weight: 700; margin: 0; letter-spacing: 0; }
+h1 { font-size: 23px; font-weight: 700; margin: 0; letter-spacing: 0; }
 /* 누를 수 있는 것은 전부 굵게 — 위계를 굵기 하나로 만든다 */
 button, .tab, .pill, .act, .badge { font-weight: 700; }
 
@@ -102,7 +102,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   min-height: 38px; padding: 0 14px 0 11px;
   border: 2px solid var(--ink); border-radius: var(--r-full);
   background: var(--card); color: var(--ink);
-  font-size: 14px; font-weight: 700; white-space: nowrap;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
   transition: background .12s, border-color .12s, color .12s, transform .12s;
 }
 .sync-btn[hidden] { display: none; }
@@ -123,7 +123,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .sync-btn.off { border-style: dashed; color: var(--fg-2); }
 @keyframes dotpulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .45; } }
 .icon-btn { width: 44px; height: 44px; font-size: 20px; color: var(--ink); }
-.text-btn { min-height: 44px; padding: 0 4px; color: var(--accent); font-size: 15px; font-weight: 700; }
+.text-btn { min-height: 44px; padding: 0 4px; color: var(--accent); font-size: 14px; font-weight: 700; }
 .text-btn.strong { font-weight: 700; }
 .scroll { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
           padding: 12px 16px calc(76px + var(--foot-h)); }
@@ -133,7 +133,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   display: block; width: 100%; text-align: left;
   margin: 10px 0 0; padding: 12px 14px;
   background: var(--canvas-tint); border: 2px solid transparent; border-radius: var(--r-md);
-  font-size: 14px; font-weight: 700; color: var(--fg-2);
+  font-size: 13px; font-weight: 700; color: var(--fg-2);
 }
 /* 급한 게 있으면 노랑 바탕에 먹 글씨 — 이 앱에서 가장 크게 말하는 자리 */
 .summary.alert { background: var(--brand); color: var(--on-brand); border-color: var(--ink); }
@@ -143,7 +143,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 /* 밑줄 탭이 아니라 필터 알약. 껐다 켜는 것이 눈에 보이게 */
 .tabs { display: flex; gap: 6px; margin: 12px 0 2px; }
 .tab {
-  flex: 1; min-height: 42px; padding: 8px 2px; font-size: 14px; font-weight: 700; white-space: nowrap;
+  flex: 1; min-height: 42px; padding: 8px 2px; font-size: 13px; font-weight: 700; white-space: nowrap;
   color: var(--ink); background: var(--line); border: 1.5px solid var(--ink);
   border-radius: var(--r-full);
 }
@@ -151,14 +151,14 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .tab-count:not(:empty) {
   display: inline-block; min-width: 20px; height: 20px; line-height: 20px;
   margin-left: 6px; padding: 0 6px; border-radius: var(--r-full);
-  background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; vertical-align: 2px;
+  background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; vertical-align: 2px;
 }
 .tab.on .tab-count:not(:empty) { background: var(--danger); }
 .tab-count.mild:not(:empty) { background: var(--brand); color: var(--on-brand); }
 
 /* ---------- 칸 ---------- */
 .group-label {
-  margin: 18px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0;
+  margin: 18px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0;
   color: var(--ink);
 }
 .group-label:first-child { margin-top: 2px; }
@@ -187,18 +187,18 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .split .badges { gap: 5px; }
 .split .badge {
   max-width: 100%; min-height: 34px; padding: 3px 9px; gap: 4px;
-  font-size: 14px; overflow-wrap: anywhere;
+  font-size: 13px; overflow-wrap: anywhere;
 }
-.split .badge .tag, .split .badge .memo { font-size: 11px; }
-.split .col-door .comp-name { font-size: 11.5px; }
+.split .badge .tag, .split .badge .memo { font-size: 10px; }
+.split .col-door .comp-name { font-size: 10.5px; }
 /* 아이폰 미니·SE 폭에서는 도어를 조금 더 줄여 본체 배지가 두 글자에서 안 깨지게 */
 @media (max-width: 380px) {
   .split { grid-template-columns: 1.62fr 1fr; gap: 8px; }
-  .split .badge { font-size: 13.5px; padding: 3px 8px; }
+  .split .badge { font-size: 12.5px; padding: 3px 8px; }
 }
 
 .comp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.comp-name { font-size: 13px; font-weight: 700; color: var(--fg-2); }
+.comp-name { font-size: 12px; font-weight: 700; color: var(--fg-2); }
 /* 넣기 버튼도 알약. 이 앱에서 제일 자주 누르는 것이라 눌린 티가 나야 한다 */
 .add-btn {
   width: 30px; height: 30px; margin: -4px -4px -4px 0; font-size: 18px; font-weight: 700;
@@ -213,7 +213,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .badge {
   display: inline-flex; align-items: center; gap: 5px;
   min-height: 36px; padding: 4px 13px; border-radius: var(--r-full);
-  font-size: 15px; font-weight: 700; line-height: 1.2;
+  font-size: 14px; font-weight: 700; line-height: 1.2;
   background: hsl(var(--h) var(--s) calc(var(--badge-l) + var(--dl, 0%) * var(--dl-dir)));
   color: hsl(var(--h) calc(var(--s) + 15%) var(--badge-fg-l));
   border: 1.5px solid var(--ink);
@@ -223,8 +223,8 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
 
-.badge .tag { font-size: 11.5px; font-weight: 700; opacity: .95; white-space: nowrap; }
-.badge .memo { font-size: 11.5px; font-weight: 500; opacity: .7; }
+.badge .tag { font-size: 10.5px; font-weight: 700; opacity: .95; white-space: nowrap; }
+.badge .memo { font-size: 10.5px; font-weight: 500; opacity: .7; }
 
 /* 색은 오직 카테고리가 정한다 — 같은 카테고리면 기한이 어떻든 같은 색이다.
    예전에는 급한 배지의 배경을 흰색에 가깝게 눌러버려서, 같은 육류인데도
@@ -232,9 +232,8 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
    급한 것은 배경색이 아니라 오른쪽 꼬리표(태그)로 말한다. */
 .badge.today, .badge.over, .badge.veryold { border-color: var(--danger); border-width: 2px; }
 .badge.soon, .badge.old { border-width: 2px; }
-.badge.over { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--danger); }
-/* 취소선이 꼬리표 스티커까지 그으면 숫자가 안 읽힌다 — 이름에만 긋는다 */
-.badge.over .tag, .badge.over .memo { text-decoration: none; }
+.badge.over .nm { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--danger); }
+/* 취소선은 이름(.nm)에만 긋는다 — 배지에 걸면 꼬리표 숫자까지 그어져 안 읽힌다 */
 
 /* 꼬리표만 상태색을 칠한 알약으로. 배경이 카테고리 색이라 글자색만으로는 약해서 채운다 */
 /* 꼬리표는 동그란 스티커. 노랑은 임박, 빨강은 넘김 */
@@ -260,7 +259,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 }
 .tabbar button {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 7px 0 6px; font-size: 11px; font-weight: 700; color: var(--fg-3);
+  padding: 7px 0 6px; font-size: 10px; font-weight: 700; color: var(--fg-3);
 }
 .tabbar button span { font-size: 21px; line-height: 1.1; filter: grayscale(1); opacity: .55; }
 .tabbar button.on { color: var(--ink); font-weight: 700; }
@@ -273,11 +272,11 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md);
 }
 .row .grow { flex: 1; min-width: 0; }
-.row .where { font-size: 12px; color: var(--fg-2); margin-top: 1px; }
+.row .where { font-size: 11px; color: var(--fg-2); margin-top: 1px; }
 .row .name { font-weight: 600; }
 .row.done .name { text-decoration: line-through; color: var(--fg-3); }
-.empty { padding: 44px 20px; text-align: center; color: var(--fg-3); font-size: 14px; }
-.empty b { display: block; color: var(--fg-2); font-size: 15px; margin-bottom: 12px; font-weight: 600; }
+.empty { padding: 44px 20px; text-align: center; color: var(--fg-3); font-size: 13px; }
+.empty b { display: block; color: var(--fg-2); font-size: 14px; margin-bottom: 12px; font-weight: 600; }
 
 /* 주버튼 = 노랑 알약 + 먹 테두리 + 스티커 그림자.
    누르면 그림자 높이만큼 내려앉는다 — 이 시스템의 대표 동작 */
@@ -285,7 +284,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   display: inline-block; padding: 10px 18px; min-height: 46px; line-height: 24px;
   border-radius: var(--r-full); background: var(--brand); color: var(--on-brand);
   border: 2px solid var(--ink); box-shadow: var(--sticker);
-  font-size: 15px; font-weight: 700;
+  font-size: 14px; font-weight: 700;
   transition: transform .12s, box-shadow .12s;
 }
 .pill:active { transform: translateY(6px); box-shadow: 0 0 0 0 var(--ink); }
@@ -306,52 +305,52 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 #search-input:focus, #shopping-input:focus { outline: none; border-color: var(--ink); }
 
 /* ---------- 통계 ---------- */
-.month-nav { display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 600; }
+.month-nav { display: flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 600; }
 .stat-big {
   background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-lg);
   padding: 18px; margin-bottom: 10px;
 }
-.stat-big .n { font-size: 32px; font-weight: 700; letter-spacing: 0; }
-.stat-big .k { font-size: 13px; color: var(--fg-2); }
+.stat-big .n { font-size: 31px; font-weight: 700; letter-spacing: 0; }
+.stat-big .k { font-size: 12px; color: var(--fg-2); }
 /* 숫자는 빨강으로 외친다 — 크기가 아니라 색으로 */
 .stat-big.bad .n { color: var(--danger); }
-.stat-sec { margin: 20px 0 8px; font-size: 13px; font-weight: 700; color: var(--fg-2); }
-.stat-line { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
-.stat-line span:last-child { color: var(--fg-2); font-size: 13px; white-space: nowrap; }
-.note { font-size: 12px; color: var(--fg-3); margin-top: 18px; line-height: 1.6; }
+.stat-sec { margin: 20px 0 8px; font-size: 12px; font-weight: 700; color: var(--fg-2); }
+.stat-line { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.stat-line span:last-child { color: var(--fg-2); font-size: 12px; white-space: nowrap; }
+.note { font-size: 11px; color: var(--fg-3); margin-top: 18px; line-height: 1.6; }
 
 /* ---------- 설정 ---------- */
 .set-group { margin-bottom: 22px; }
-.set-group > h2 { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--fg-3); margin: 0 0 8px 2px; }
+.set-group > h2 { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--fg-3); margin: 0 0 8px 2px; }
 .set-item {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 52px; padding: 10px 13px; background: var(--card);
-  border: 1px solid var(--line); border-bottom: 0; font-size: 15px;
+  border: 1px solid var(--line); border-bottom: 0; font-size: 14px;
 }
 .set-item:first-of-type { border-radius: var(--r-md) var(--r-md) 0 0; }
 .set-item:last-of-type { border-radius: 0 0 var(--r-md) var(--r-md); border-bottom: 1px solid var(--line); }
 .set-item:only-of-type { border-radius: var(--r-md); }
-.set-item small { display: block; color: var(--fg-3); font-size: 12px; font-weight: 400; margin-top: 2px; }
+.set-item small { display: block; color: var(--fg-3); font-size: 11px; font-weight: 400; margin-top: 2px; }
 .set-item input[type=number] {
   width: 76px; padding: 7px 9px; text-align: right;
-  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 15px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 14px;
 }
 .set-item input[type=text] {
   flex: 1; min-width: 0; padding: 7px 9px;
-  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 15px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 14px;
 }
 /* 긴 주소 입력은 한 줄에 안 들어가니 위아래로 쌓는다 */
 .set-item.col { flex-direction: column; align-items: stretch; gap: 8px; }
 .set-item input[type=url] {
   width: 100%; padding: 8px 9px;
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
-  font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .set-item input[type=checkbox] { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--accent); }
 .set-item button[disabled] { opacity: .4; }
-.set-item code { font-size: 12px; }
+.set-item code { font-size: 11px; }
 .note code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
   background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px;
 }
 
@@ -373,18 +372,18 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   padding: calc(var(--head-h) + 6px) 14px 6px;
   border-bottom: 1px solid var(--line); flex: 0 0 auto;
 }
-.sheet-head strong { font-size: 18px; font-weight: 700; }
+.sheet-head strong { font-size: 17px; font-weight: 700; }
 /* 저장은 이 화면의 주행동이라 알약으로 세운다. 헤더 안이라 스티커 그림자는 생략 */
 #ed-save {
   padding: 0 18px; min-height: 40px; border-radius: var(--r-full);
   background: var(--brand); color: var(--on-brand); border: 2px solid var(--ink);
-  font-size: 15px; font-weight: 700;
+  font-size: 14px; font-weight: 700;
 }
 #ed-save:active { transform: translateY(2px); }
 .sheet-body { flex: 1; overflow-y: auto; padding: 14px 16px calc(28px + var(--foot-h)); }
 
 .field { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.field > span { flex: 0 0 66px; font-size: 14px; font-weight: 700; color: var(--fg-2); }
+.field > span { flex: 0 0 66px; font-size: 13px; font-weight: 700; color: var(--fg-2); }
 .field input, .field select {
   flex: 1; min-width: 0; padding: 11px 14px; font-size: 16px;
   background: var(--card); border: 2px solid var(--line); border-radius: var(--r-md); -webkit-appearance: none;
@@ -394,26 +393,26 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 
 .suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 0; }
 .suggest button {
-  padding: 8px 14px; min-height: 42px; border-radius: var(--r-full); font-size: 14px; font-weight: 700;
+  padding: 8px 14px; min-height: 42px; border-radius: var(--r-full); font-size: 13px; font-weight: 700;
   background: var(--card); border: 1.5px solid var(--ink); color: var(--ink);
 }
 .suggest button:active { background: var(--ink); color: var(--bg); }
 .quick-days { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 0; }
 /* 날짜 빠른 선택 — 껐다 켜는 필터 알약과 같은 문법 */
 .quick-days button {
-  padding: 8px 13px; min-height: 40px; border-radius: var(--r-full); font-size: 13px; font-weight: 700;
+  padding: 8px 13px; min-height: 40px; border-radius: var(--r-full); font-size: 12px; font-weight: 700;
   background: var(--line); border: 1.5px solid var(--ink); color: var(--ink);
 }
 .quick-days button.on { background: var(--ink); color: var(--bg); }
 
 .more { margin-top: 6px; }
-.more summary { min-height: 44px; line-height: 44px; font-size: 14px; color: var(--fg-2); cursor: pointer; }
+.more summary { min-height: 44px; line-height: 44px; font-size: 13px; color: var(--fg-2); cursor: pointer; }
 .more input { width: 100%; padding: 9px 11px; font-size: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; }
-.hint { font-size: 12.5px; color: var(--fg-3); line-height: 1.6; margin: 14px 0 0; }
+.hint { font-size: 11.5px; color: var(--fg-3); line-height: 1.6; margin: 14px 0 0; }
 .danger-btn {
   width: 100%; margin-top: 20px; min-height: 50px; border-radius: var(--r-full);
   background: var(--card); border: 2px solid var(--danger);
-  color: var(--danger); font-size: 15px; font-weight: 700;
+  color: var(--danger); font-size: 14px; font-weight: 700;
 }
 .danger-btn:active { background: var(--danger); color: #fff; }
 
@@ -424,11 +423,11 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   box-shadow: var(--shadow-modal);
   animation: slideup .2s cubic-bezier(.25,.1,.25,1);
 }
-.action-title { padding: 12px 8px 10px; font-size: 13px; color: var(--fg-3); text-align: center; }
+.action-title { padding: 12px 8px 10px; font-size: 12px; color: var(--fg-3); text-align: center; }
 .act {
   display: block; width: 100%; min-height: 56px; margin-bottom: 8px;
   border-radius: var(--r-full); background: var(--card); border: 1.5px solid var(--ink);
-  font-size: 16px; font-weight: 700; color: var(--ink);
+  font-size: 15px; font-weight: 700; color: var(--ink);
 }
 .act:active { transform: translateY(1px); }
 .act.warn { color: var(--danger); border-color: var(--danger); }
@@ -438,14 +437,14 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .banner {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   padding: calc(var(--head-h) + 9px) 14px 9px;
-  background: var(--brand); color: var(--on-brand); font-size: 13px; font-weight: 700; text-align: center;
+  background: var(--brand); color: var(--on-brand); font-size: 12px; font-weight: 700; text-align: center;
   border-bottom: 2px solid var(--ink);
 }
 .banner[hidden] { display: none; }
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + var(--foot-h)); transform: translateX(-50%);
   z-index: 90; padding: 12px 20px; border-radius: var(--r-full); max-width: 84vw;
-  background: #212121; color: #fff; font-size: 14px; font-weight: 700;
+  background: #212121; color: #fff; font-size: 13px; font-weight: 700;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .toast[hidden] { display: none; }
@@ -456,7 +455,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .menu-picks { margin-bottom: 18px; }
 .pick-row { margin-bottom: 12px; }
 .pick-row > span {
-  display: block; font-size: 12px; font-weight: 700;
+  display: block; font-size: 11px; font-weight: 700;
   letter-spacing: .06em; color: var(--fg-3); margin-left: 2px;
 }
 .pick-row .quick-days { padding-top: 6px; }
@@ -464,15 +463,15 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .menu-count {
   padding: 11px 14px; margin-bottom: 12px;
   background: var(--canvas-tint); border-radius: var(--r-md);
-  font-size: 14px; font-weight: 700; color: var(--fg-2);
+  font-size: 13px; font-weight: 700; color: var(--fg-2);
 }
 
 /* 이 화면의 주행동 — 가로로 꽉 채워 엄지로 못 빗나가게 */
-.pill.big { display: block; width: 100%; min-height: 56px; font-size: 17px; text-align: center; }
+.pill.big { display: block; width: 100%; min-height: 56px; font-size: 16px; text-align: center; }
 
 .menu-ais { margin-top: 20px; }
 .menu-ais > span {
-  display: block; font-size: 12px; font-weight: 700;
+  display: block; font-size: 11px; font-weight: 700;
   letter-spacing: .06em; color: var(--fg-3); margin-left: 2px;
 }
 .menu-ais .quick-days { padding-top: 6px; }
@@ -482,7 +481,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   display: flex; align-items: center; gap: 10px;
   margin-top: 18px; padding: 12px 13px;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
-  font-size: 14px; color: var(--fg-2);
+  font-size: 13px; color: var(--fg-2);
 }
 .menu-raw-toggle b { color: var(--fg); }
 
@@ -492,6 +491,82 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
   width: 100%; margin-top: 8px; padding: 12px;
   background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12.5px; line-height: 1.65; color: var(--fg-2);
+  font-size: 11.5px; line-height: 1.65; color: var(--fg-2);
   -webkit-user-select: text; user-select: text; resize: none;
+}
+
+/* ---------- 버튼 모양 (2026-12-20 반야) ----------
+   듀오링고에서 버튼만 가져왔다 — 검은 테두리 대신 아래가 두툼하고, 누르면 내려간다.
+   글꼴·카드·배치는 원래 것 그대로다. 위에 적힌 버튼 테두리·둥글기를 여기서 덮는다.
+   초록으로 바꾸고 싶으면 --btn #58cc02 · --btn-deep #58a700 · --on-btn #fff */
+:root {
+  --btn: #ffd700; --btn-deep: #d6a900; --on-btn: #212121;
+  --btn-bg: #ffffff; --btn-fg: #4b4b4b; --edge: #dcdcdc;
+  --sel: #3c3c3c; --sel-deep: #111111; --on-sel: #ffffff;
+  --edge-l: -17%;      /* 재료 테두리를 바탕보다 얼마나 진하게 */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --btn-bg: #2a2d32; --btn-fg: #e8e8e8; --edge: #474b53;
+    --sel: #f2f2f2; --sel-deep: #a9adb5; --on-sel: #16171a;
+    --edge-l: 16%;
+  }
+}
+.sync-btn,.tab,.suggest button,.quick-days button,.act,.danger-btn {
+  background:var(--btn-bg); color:var(--btn-fg); border:2px solid var(--edge); border-bottom-width:4px; border-radius:14px;
+}
+.tab { min-height:44px; padding:6px 2px; }
+.tab.on,.quick-days button.on { background:var(--sel); color:var(--on-sel); border-color:var(--sel); border-bottom-color:var(--sel-deep); }
+.sync-btn.dirty { background:var(--btn); color:var(--on-btn); border-color:var(--btn); border-bottom-color:var(--btn-deep); }
+.sync-btn.error { background:var(--danger); color:#fff; border-color:var(--danger); border-bottom-color:#c4281f; }
+.act.warn,.danger-btn { color:var(--danger); border-color:color-mix(in srgb, var(--danger) 45%, var(--btn-bg)); }
+.summary { border-bottom-width:4px; }
+.summary.alert { border-color:var(--brand); border-bottom-color:#d6a900; }
+.add-btn {
+  width:32px; height:32px; line-height:26px; font-size:20px; font-weight:800;
+  color:var(--on-btn); background:var(--btn); border:0; border-bottom:4px solid var(--btn-deep); border-radius:11px;
+}
+.pill,#ed-save { background:var(--btn); color:var(--on-btn); border:0; border-bottom:4px solid var(--btn-deep); border-radius:16px; box-shadow:none; }
+.pill.ghost { background:var(--btn-bg); color:var(--btn-fg); border:2px solid var(--edge); border-bottom-width:4px; }
+.pill.blue { background:var(--accent); color:#fff; border-color:var(--accent-deep); }
+.badge,.badge.soon,.badge.old,.badge.today,.badge.over,.badge.veryold {
+  border:2px solid hsl(var(--h) var(--s) calc(var(--badge-l) + var(--dl, 0%) * var(--dl-dir) + var(--edge-l)));
+  border-bottom-width:4px; padding-top:2px; padding-bottom:2px; border-radius:14px;
+}
+.badge.today,.badge.over,.badge.veryold { border-color:var(--danger); }
+.badge.soon .tag,.badge.old .tag,.badge.today .tag,.badge.over .tag,.badge.veryold .tag { border:0; padding:3px 7px; }
+.sync-btn:active,.tab:active,.summary:active,.add-btn:active,.badge:active,.quick-days button:active,
+.suggest button:active,.act:active,#ed-save:active,.pill:active,.danger-btn:active { transform:translateY(2px); border-bottom-width:2px; filter:none; }
+
+/* ---------- 움직임 (2026-12-20 반야) ----------
+   두 번 흔들림(0.6초) → 멈춤(3.4초)을 되풀이한다. 계속 흔들리면 불안해 보인다.
+   오늘까지·기한 지난 것은 크게, 임박(D-1~기준일)은 작게. 재료마다 시작을 어긋나게 하면
+   화면 어딘가가 늘 움직이므로 일부러 다 같이 흔들리고 다 같이 멈춘다.
+   냉동 오래된 것은 스무 개가 넘어 뺐다. */
+@keyframes shake-hard {
+  0%, 15%, 100% { transform: none; }
+  2%, 9% { transform: translateX(-2px) rotate(-4deg); }
+  5.5%, 12.5% { transform: translateX(2px) rotate(4deg); }
+}
+@keyframes shake-soft {
+  0%, 15%, 100% { transform: none; }
+  2%, 9% { transform: rotate(-2deg); }
+  5.5%, 12.5% { transform: rotate(2deg); }
+}
+@keyframes land {
+  0% { transform: scale(.3); opacity: 0; }
+  45% { transform: scale(1.22); opacity: 1; }
+  65% { transform: scale(.92); }
+  82% { transform: scale(1.06); }
+  100% { transform: none; }
+}
+@keyframes cards-in { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+#unit-scroll .badge.today, #unit-scroll .badge.over { animation: shake-hard 4s ease-in-out 1s infinite; }
+#unit-scroll .badge.soon { animation: shake-soft 4s ease-in-out 1s infinite; }
+#unit-scroll .badge.landed { animation: land .6s ease-out; }
+#unit-scroll .badge:active { animation: none; }
+#unit-scroll.swap .comp { animation: cards-in .26s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  #unit-scroll .badge, #unit-scroll .badge.today, #unit-scroll .badge.over,
+  #unit-scroll .badge.soon, #unit-scroll .badge.landed, #unit-scroll.swap .comp { animation: none; }
 }
