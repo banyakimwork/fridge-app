@@ -42,6 +42,7 @@
 
   --badge-l: 90%;      /* 배지 배경 명도 */
   --badge-fg-l: 24%;   /* 배지 글씨 명도 */
+  --dl-dir: 1;         /* 카테고리별 밝기 차이의 방향 — 다크에서는 뒤집어야 회색이 바탕에 안 묻힌다 */
   --head-h: env(safe-area-inset-top, 0px);
   --foot-h: env(safe-area-inset-bottom, 0px);
 }
@@ -63,6 +64,7 @@
     --sticker-blue: 0 6px 0 0 #003b7a;
     --badge-l: 24%;
     --badge-fg-l: 86%;
+    --dl-dir: -1;
   }
 }
 
@@ -184,7 +186,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 .split .comp.kind-drawer::after { width: 34px; margin-top: 8px; }
 .split .badges { gap: 5px; }
 .split .badge {
-  max-width: 100%; padding: 5px 9px; gap: 4px;
+  max-width: 100%; min-height: 34px; padding: 3px 9px; gap: 4px;
   font-size: 14px; overflow-wrap: anywhere;
 }
 .split .badge .tag, .split .badge .memo { font-size: 11px; }
@@ -192,7 +194,7 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 /* 아이폰 미니·SE 폭에서는 도어를 조금 더 줄여 본체 배지가 두 글자에서 안 깨지게 */
 @media (max-width: 380px) {
   .split { grid-template-columns: 1.62fr 1fr; gap: 8px; }
-  .split .badge { font-size: 13.5px; padding: 5px 8px; }
+  .split .badge { font-size: 13.5px; padding: 3px 8px; }
 }
 
 .comp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
@@ -210,9 +212,9 @@ button, .tab, .pill, .act, .badge { font-weight: 700; }
 /* ---------- 배지 ---------- */
 .badge {
   display: inline-flex; align-items: center; gap: 5px;
-  min-height: 44px; padding: 6px 13px; border-radius: var(--r-full);
+  min-height: 36px; padding: 4px 13px; border-radius: var(--r-full);
   font-size: 15px; font-weight: 700; line-height: 1.2;
-  background: hsl(var(--h) var(--s) var(--badge-l));
+  background: hsl(var(--h) var(--s) calc(var(--badge-l) + var(--dl, 0%) * var(--dl-dir)));
   color: hsl(var(--h) calc(var(--s) + 15%) var(--badge-fg-l));
   border: 1.5px solid var(--ink);
   animation: pop .14s ease-out;

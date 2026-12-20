@@ -69,6 +69,8 @@ const comps = () => S.compartments;
 const compById = (id) => S.compartments.find((c) => c.id === id);
 const compLabel = (c) => c.customLabel || c.label;
 const catById = (id) => CATEGORIES.find((c) => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+/* 배지 색은 카테고리 하나로만 정해진다 (style.css .badge가 이 값 셋을 받는다) */
+const catStyle = (cat) => `--h:${cat.h};--s:${cat.s}%;--dl:${cat.dl || 0}%`;
 const itemById = (id) => S.items.find((i) => i.id === id);
 
 /* ---------------- 배지 상태 ---------------- */
@@ -219,7 +221,7 @@ function badgeHTML(it) {
   const cat = catById(it.categoryId);
   const st = badgeState(it);
   return `<button class="badge ${st.cls}" data-item="${it.id}"
-    style="--h:${cat.h};--s:${cat.s}%">
+    style="${catStyle(cat)}">
     ${esc(it.name)}${st.tag ? `<span class="tag">${st.tag}</span>` : ''}${it.memo ? `<span class="memo">${esc(it.memo)}</span>` : ''}
   </button>`;
 }
@@ -538,7 +540,8 @@ $('#ed-save').addEventListener('click', () => {
     closeEditor();
     toast('수정했어요');
   } else {
-    S.items.push(Object.assign({ id: uid() }, base));
+    const added = Object.assign({ id: uid() }, base);
+    S.items.push(added);
     // 사전에 없던 이름이면 추가 → 다음부터 자동완성
     if (!S.presets.some((p) => p.name === name)) {
       // 팬트리 기한(몇 달)을 사전에 배우면 같은 이름을 냉장고에 넣을 때 엉뚱한 날짜가 뜬다
@@ -548,13 +551,10 @@ $('#ed-save').addEventListener('click', () => {
       S.presets.push({ name, cat: g && g.cat !== 'etc' ? g.cat : cat, days, manual: edit.catTouched || undefined });
     }
     toast(`${name} 넣음`);
-    // 연속 등록: 폼만 비우고 같은 칸 유지
-    $('#ed-name').value = ''; $('#ed-memo').value = ''; $('#ed-suggest').innerHTML = '';
-    $('#ed-cat').value = 'etc';        // 앞 재료의 카테고리가 다음 재료에 그대로 굳는 걸 막는다
-    edit.dateTouched = false;
-    edit.catTouched = false;
-    syncDateField(null);
-    $('#ed-name').focus();
+    // 저장하면 창을 닫고, 넣은 칸이 있는 탭(냉장고·냉동고·팬트리)으로 간다 (2026-12-20 반야)
+    closeEditor();
+    showItemAtHome(added);
+    return;                            // 저장·다시 그리기는 showItemAtHome이 한다
   }
   save();
   if (currentView === 'home') renderHome();
@@ -567,8 +567,24 @@ $('#ed-delete').addEventListener('click', () => {
   openActions(it.id);
 });
 
+/* 재료가 든 탭으로 가서 그 배지를 화면 가운데에 두고 잠깐 테두리를 둘러준다.
+   재료를 새로 넣은 뒤와 검색의 「보기」가 같이 쓴다. */
+function showItemAtHome(it) {
+  const c = compById(it.compartmentId);
+  filtering = false;                   // 「급한 것만」이 켜져 있으면 방금 넣은 것이 안 보인다
+  currentUnit = c.unit;
+  S.settings.lastUnit = c.unit; save();
+  show('home');
+  requestAnimationFrame(() => {
+    const el = document.querySelector(`#unit-scroll .badge[data-item="${it.id}"]`);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.add('hit');
+    setTimeout(() => el.classList.remove('hit'), 2200);
+  });
+}
+
 /* ---------------- 검색 ---------------- */
-let pendingHighlight = null;
 $('#search-input').addEventListener('input', renderSearch);
 
 function renderSearch() {
@@ -596,7 +612,7 @@ function renderSearch() {
     const st = badgeState(it);
     const cat = catById(it.categoryId);
     return `<div class="row">
-      <span class="badge ${st.cls}" data-item="${it.id}" style="--h:${cat.h};--s:${cat.s}%">
+      <span class="badge ${st.cls}" data-item="${it.id}" style="${catStyle(cat)}">
         ${esc(it.name)}${st.tag ? `<span class="tag">${st.tag}</span>` : ''}
       </span>
       <div class="grow"><div class="where">${c ? unitTitle(c.unit) + ' · ' + esc(compLabel(c)) : ''}</div></div>
@@ -609,21 +625,7 @@ $('#search-results').addEventListener('click', (e) => {
   if (!g) return;
   const it = itemById(g.dataset.goto);
   if (!it) return;
-  const c = compById(it.compartmentId);
-  filtering = false;
-  currentUnit = c.unit;
-  S.settings.lastUnit = c.unit; save();
-  pendingHighlight = it.id;
-  show('home');
-  requestAnimationFrame(() => {
-    const el = document.querySelector(`#unit-scroll .badge[data-item="${it.id}"]`);
-    if (el) {
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      el.classList.add('hit');
-      setTimeout(() => el.classList.remove('hit'), 2200);
-    }
-    pendingHighlight = null;
-  });
+  showItemAtHome(it);
 });
 
 /* ---------------- 살 것 ---------------- */
